@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ali Sayang • Yummy Vibes</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow-x: hidden;
+      }
+
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        animation: twinkle 2s infinite ease-in-out;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      .container {
+        max-width: 420px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 40px 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 2;
+        animation: slideUp 0.8s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .profile-section {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #9c65c7, #764ba2);
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        animation: float 3s ease-in-out infinite;
+        box-shadow: 0 10px 30px rgba(156, 101, 199, 0.3);
+        padding: 5px;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .logo-container {
+        width: 90px;
+        height: 90px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+      }
+
+      .logo-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center;
+        filter: drop-shadow(2px 2px 8px rgba(0, 0, 0, 0.1));
+        transition: transform 0.3s ease;
+      }
+
+      .avatar:hover .logo-img {
+        transform: scale(1.1);
+      }
+
+      .sparkle {
+        position: absolute;
+        color: #ffd700;
+        font-size: 20px;
+        animation: sparkle 1.5s infinite ease-in-out;
+      }
+
+      .sparkle:nth-child(1) {
+        top: -10px;
+        right: -10px;
+        animation-delay: 0s;
+      }
+      .sparkle:nth-child(2) {
+        bottom: -10px;
+        left: -10px;
+        animation-delay: 0.5s;
+      }
+      .sparkle:nth-child(3) {
+        top: 50%;
+        left: -15px;
+        animation-delay: 1s;
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      .name {
+        font-size: 28px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #9c65c7, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 8px;
+      }
+
+      .tagline {
+        font-size: 16px;
+        color: #666;
+        font-weight: 400;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #9c65c7;
+        font-weight: 600;
+        font-style: italic;
+      }
+
+      .links-section {
+        margin-top: 30px;
+      }
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        background: white;
+        border: 2px solid transparent;
+        border-radius: 15px;
+        padding: 16px 20px;
+        margin: 12px 0;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .social-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(156, 101, 199, 0.1), transparent);
+        transition: left 0.5s;
+      }
+
+      .social-link:hover::before {
+        left: 100%;
+      }
+
+      .social-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(156, 101, 199, 0.2);
+        border-color: #9c65c7;
+      }
+
+      .instagram {
+        background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        color: white;
+      }
+
+      .youtube {
+        background: #ff0000;
+        color: white;
+      }
+
+      .tiktok {
+        background: linear-gradient(45deg, #ff0050, #00f2ea);
+        color: white;
+      }
+
+      .link-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 15px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        object-fit: cover;
+        object-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .link-icon img {
+        width: 100%;
+        height: 100%;
+        border-radius: 6px;
+        object-fit: cover;
+      }
+
+      .link-content {
+        flex-grow: 1;
+        text-align: left;
+      }
+
+      .link-title {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+
+      .link-desc {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .footer-text {
+        font-size: 12px;
+        color: #999;
+      }
+
+      .heart {
+        color: #ff4757;
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          margin: 10px;
+          padding: 30px 25px;
+        }
+
+        .name {
+          font-size: 24px;
+        }
+
+        .social-link {
+          padding: 14px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars"></div>
+
+    <div class="container">
+      <div class="profile-section">
+        <div class="avatar">
+          <div class="logo-container">
+            <img src="img/yummy.webp" alt="Yummy Vibes Logo" class="logo-img" />
+          </div>
+          <div class="sparkle">✨</div>
+          <div class="sparkle">✨</div>
+          <div class="sparkle">✨</div>
+        </div>
+
+        <h1 class="name">YUMMY VIBES</h1>
+        <p class="tagline">"Where Taste Meets Happiness"</p>
+        <p class="subtitle">Kepoin Kita Yuuu 😍</p>
+      </div>
+
+      <div class="links-section">
+        <a href="https://www.instagram.com/four.vibe_4onair?igsh=MTZybnpjYTE1ZndieA%3D%3D&utm_source=qr" class="social-link instagram">
+          <img src="img/instagram.jpg" alt="Instagram Icon" class="link-icon" />
+          <div class="link-content">
+            <div class="link-title">Instagram</div>
+            <div class="link-desc">Daily food adventures & recipes</div>
+          </div>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@trivibe_3onair0?_r=1&_d=ei5g42c72a68k0&sec_uid=MS4wLjABAAAAlDILR-JPTo0gWD9EB9hhOcKA1TqzwQj4orj46YiLPZOn60rdj_RAsSXqykrWjMgW&share_author_id=7494902197587624981&sharer_language=id&source=h5_t&u_code=ek029k3dcfhafb&ug_btm=b8727,b0&sec_user_id=MS4wLjABAAAAlDILR-JPTo0gWD9EB9hhOcKA1TqzwQj4orj46YiLPZOn60rdj_RAsSXqykrWjMgW&utm_source=copy&social_share_type=5&utm_campaign=client_share&utm_medium=ios&tt_from=copy&user_id=7494902197587624981&enable_checksum=1&share_link_id=CF082E93-1681-41BB-B002-FA548BCC8B97&share_app_id=1180"
+          class="social-link tiktok"
+        >
+          <img src="img/tiktok.webp" alt="TikTok Icon" class="link-icon" />
+          <div class="link-content">
+            <div class="link-title">TikTok</div>
+            <div class="link-desc">Quick recipes & food hacks</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="footer">
+        <p class="footer-text">Made with <span class="heart">❤️</span> and lots of purple vibes</p>
+      </div>
+    </div>
+
+    <script>
+      // Create animated stars
+      function createStars() {
+        const starsContainer = document.querySelector('.stars');
+        const numStars = 50;
+
+        for (let i = 0; i < numStars; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.animationDelay = Math.random() * 2 + 's';
+          star.style.animationDuration = Math.random() * 3 + 1 + 's';
+          starsContainer.appendChild(star);
+        }
+      }
+
+      // Add click animations
+      document.querySelectorAll('.social-link').forEach((link) => {
+        link.addEventListener('click', function (e) {
+          const ripple = document.createElement('div');
+          ripple.style.position = 'absolute';
+          ripple.style.borderRadius = '50%';
+          ripple.style.background = 'rgba(255, 255, 255, 0.4)';
+          ripple.style.transform = 'scale(0)';
+          ripple.style.animation = 'ripple 0.6s linear';
+          ripple.style.left = e.clientX - e.currentTarget.offsetLeft + 'px';
+          ripple.style.top = e.clientY - e.currentTarget.offsetTop + 'px';
+          ripple.style.width = ripple.style.height = '20px';
+
+          this.appendChild(ripple);
+
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+
+      // Add ripple animation
+      const style = document.createElement('style');
+      style.textContent = `
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+      document.head.appendChild(style);
+
+      // Initialize stars
+      createStars();
+
+      // Add floating particles on hover
+      document.querySelector('.avatar').addEventListener('mouseenter', function () {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            const particle = document.createElement('div');
+            particle.innerHTML = ['🐱', '💜', '✨', '🍰', '😸'][i];
+            particle.style.position = 'absolute';
+            particle.style.fontSize = '16px';
+            particle.style.pointerEvents = 'none';
+            particle.style.left = Math.random() * 100 + 'px';
+            particle.style.top = Math.random() * 100 + 'px';
+            particle.style.animation = 'floatUp 1.5s ease-out forwards';
+            this.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 1500);
+          }, i * 100);
+        }
+      });
+
+      // Add floatUp animation
+      const floatUpStyle = document.createElement('style');
+      floatUpStyle.textContent = `
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-50px) scale(1.2);
+        }
+      }
+    `;
+      document.head.appendChild(floatUpStyle);
+    </script>
+  </body>
+</html>
